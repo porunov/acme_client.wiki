@@ -47,7 +47,7 @@ All files will be saved to `/etc/pjac/` and a copy of the default OpenSSL config
    DNS.3 = www.admin.example.com
    ```
    :heavy_exclamation_mark: **Important**  
-   Add only alternative names to the section `[alt_names]`, do not put your main domain (i.e. example.com) in your `[alt_names]` section.
+   Add only alternative names to the section `[alt_names]`, do not put your main domain (i.e. `example.com`) in your `[alt_names]` section.
 
 4. Generate a Certificate Signing Request (CSR) based on the private domain key:
   
