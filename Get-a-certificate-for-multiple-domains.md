@@ -58,30 +58,28 @@ All files will be saved to `/etc/pjac/` and a copy of the default OpenSSL config
      -outform PEM -out /etc/pjac/example.com.csr
    ```
     
-5. Register your CA user account:
+5. Register your CA user account (notice that we agree to Subscriber Agreement but it is suggested to [read](./Command-reference#get-agreement-url) it before agreeing):
 
    ```
    java -jar acme_client.jar --command register -a /etc/pjac/account.key 
      --with-agreement-update --email admin@example.com
    ```
   
-6. Request challenges and download them:
+6. Request a certificate order and download HTTP01 challenges:
 
    ```
-   java -jar acme_client.jar --command authorize-domains -a /etc/pjac/account.key
-     -w /etc/pjac/workdir/ -d example.com -d www.example.com -d admin.example.com
-     -d www.admin.example.com --well-known-dir /var/www/.well-known/acme-challenge
-     --one-dir-for-well-known
+   java -jar acme_client.jar --command order-certificate -a /etc/pjac/account.key
+     -w /etc/pjac/workdir/ -c /etc/pjac/example.com.csr 
+     --well-known-dir /var/www/.well-known/acme-challenge --one-dir-for-well-known
    ```
 
    For each domain name a challenge file is downloaded and saved to the directory `/var/www/.well-known/acme-challenge`.
 
-7. Verify the challenges:
+7. Verify the challenges for our csr:
 
    ```
    java -jar acme_client.jar --command verify-domains -a /etc/pjac/account.key
-     -w /etc/pjac/workdir/ -d example.com -d www.example.com -d admin.example.com
-     -d www.admin.example.com
+     -w /etc/pjac/workdir/ -c /etc/pjac/example.com.csr
    ```
    The domains are now authorized.
   
@@ -101,3 +99,4 @@ All files will be saved to `/etc/pjac/` and a copy of the default OpenSSL config
 -----
 
 :information_source: The certificate will expire in a relative short amount of time. Make sure to renew your certificate in time: [Scenario 2 - Renew a certificate for multiple domains](./Renew-a-certificate-for-multiple-domains).
+

@@ -12,25 +12,26 @@ To generate a certificate, the following steps have to be taken:
 1. The CA verifies your ownership of the domains you request a certificate for:
    1. The CA issues challenges for each domain the certificate is requested for;
    2. the CA verifies those challenges;
-   3. if verification succeeds the CA sets the status of the domains to "authorized".
+   3. if verification succeeds the CA sets the status of the domains for a specific certificate order to "valid".
+   4. CA set a status "valid" to certificate order.
 
-   The status "authorized" will be valid for a limited period of time. As long as the status "authorized" is valid, certificates can be generated or downloaded without the need to verify challenges. As soon as the status "authorized" has expired, the domain must be authorized again (new challenges must be requested and verified).
+   The status "authorized" will be valid for a limited period of time. As long as the status is "valid", a certificate can be generated or downloaded for a cpecific certificate request. As soon as the status "valid" has expired, the new certificate order have to be generated again (new challenges must be requested and verified).
 2. The CA creates a certificate which you can download.
 
 PJAC implements this procedure as follows:
 1. Domain ownership authorization:
-   1. PJAC has separate commands to request authorizations (generate challenges) and to download previously generated challenges: [authorize-domains](./Command-reference#authorize-domains) and [download-challenges](./Command-reference#download-challenges);  
+   1. PJAC has separate commands to order a certificate (generate challenges): [order-certificate](./Command-reference#order-certificate) and [download-challenges](./Command-reference#download-challenges);  
    2. [verify-domains](./Command-reference#verify-domains) asks the CA to check the authorization for the domains and, if necessary, renew it.
 
-   You can perform each action in the process individually. You can even break each action into multiple steps, e.g. request and download challenges and verify them for each individual domain or a partial set in your set of domains.
+   You can perform each action in the process individually.
 2. Certificate creation:  
-   PJAC has separate commands to request generation of a new certificate and to download previously created certificates: [generate-certificate](./Command-reference#generate-certificate) / [renew-certificate](./Command-reference#renew-certificate) and [download-certificates](./Command-reference#download-certificates). 
+   PJAC has separate commands to request generation of a new certificate and to download previously created certificates: [generate-certificate](./Command-reference#generate-certificate) and [download-certificates](./Command-reference#download-certificates). 
 
 ## Running the application
 You run the application with the Java launcher: `java -jar acme_client.jar`  
 
 Required parameters are:  
-1. a command 
+1. a command;
 2. required option(s) for the command.
 
 ### Syntax
@@ -40,11 +41,11 @@ java -jar acme_client.jar <--command value> <--option value <...>>
 ```
 :bangbang: **WARNING**  
 If no server is specified, PJAC uses Let's Encrypt's production server by default:  
-`https://acme-v01.api.letsencrypt.org/directory`  
+`https://acme-v02.api.letsencrypt.org/directory`  
 To use another server, e.g. Let's Encrypt's test server, you need to [explicitly specify it](./Option-reference#--server-url--u).
 
 Let's Encrypt's production server uses rate limits to ensure fair usage. To avoid running up against rate limits it's highly recommended to test PJAC and your scripts against their staging server (test server):  
-`https://acme-staging.api.letsencrypt.org/directory`
+`https://acme-staging-v02.api.letsencrypt.org/directory`
 
 :information_source: Note for Windows users: Java allows to use either forward slashes (`/`), back slashes (`\`) or double back slashes (`\\`) to separate directories in pathnames. Option values that contain spaces need to be enclosed in double-quotes (`"`).  
 If you quote pathnames and use single back slashes, do not use a trailing backslash, e.g. `--log-dir "C:\Logs\Acme Client\"` will produce an error whereas `--log-dir "C:/Logs/Acme Client/"` and `--log-dir "C:\\Logs\\Acme Client\\"` will do fine.  
@@ -73,7 +74,7 @@ See the [command reference](./Command-reference) for an overview of the availabl
 ## Options
 If an optional option-parameter is omitted, the default value is used.
 
-The options [`--server-url`](./Option-reference#--server-url--u), [`--log-dir`](./Option-reference#--log-dir), [`--log-level`](./Option-reference#--log-level), [`--with-agreement-update`](./Option-reference#--with-agreement-update) and [`--agreement-url`](./Option-reference#--agreement-url) can be used with all commands.
+The options [`--server-url`](./Option-reference#--server-url--u), [`--log-dir`](./Option-reference#--log-dir), [`--log-level`](./Option-reference#--log-level) and [`--with-agreement-update`](./Option-reference#--with-agreement-update) can be used with all commands.
 
 The options [`--help`](./Option-reference#--help) and [`--version`](./Option-reference#--version--v) can be used without specifying a command, e.g.  
 `java -jar acme_client.jar --help`.
